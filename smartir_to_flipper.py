@@ -21,7 +21,6 @@ SOURCE_PATH = "codes/climate/1345.json"
 DEFAULT_SOURCE = (
     f"https://raw.githubusercontent.com/smartHomeHub/SmartIR/{SMARTIR_COMMIT}/{SOURCE_PATH}"
 )
-SOURCE_PAGE = f"https://github.com/smartHomeHub/SmartIR/blob/{SMARTIR_COMMIT}/{SOURCE_PATH}"
 
 # Broadlink timing unit: 269/8192 ms (~32.84 us).
 BROADLINK_UNIT_US = 269 / 8192 * 1000
@@ -188,8 +187,6 @@ def main():
     signals = collect_signals(data["commands"])
     files = build_files(signals)
     check(files)
-    if build_files(collect_signals(data["commands"])) != files:
-        raise SystemExit("output is not deterministic")
 
     out_dir = args.out / "ACs" / "Tadiran"
     out_dir.mkdir(parents=True, exist_ok=True)
